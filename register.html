@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register — CPU Scheduling Visualizer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="register">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">CPU Schedules</a>
+      <nav>
+        <a href="index.html#scheduling">Scheduling Algorithm</a>
+        <a href="learn.html">Learn</a>
+        <a href="login.html">Login</a>
+        <a href="register.html" class="active">Register</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container auth">
+    <section class="card narrow">
+      <h1>Register</h1>
+      <form id="register-form" class="form-grid">
+        <label>
+          <span>Full Name</span>
+          <input type="text" id="reg-name" placeholder="Jane Doe" required>
+        </label>
+        <label>
+          <span>Email</span>
+          <input type="email" id="reg-email" placeholder="you@example.com" required>
+        </label>
+        <label>
+          <span>Password</span>
+          <input type="password" id="reg-password" placeholder="Create a password" minlength="6" required>
+        </label>
+        <label>
+          <span>Confirm Password</span>
+          <input type="password" id="reg-confirm" placeholder="Repeat password" minlength="6" required>
+        </label>
+        <div class="form-actions">
+          <button type="submit" class="btn accent">Create Account</button>
+          <a class="btn btn-outline" href="login.html">Back to Login</a>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <span>© <span id="year"></span> CPU Scheduling Visualizer</span>
+  </footer>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CPU Scheduling Visualizer — SJF & SRTN</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="index">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">OPERATING SYSTEM</a>
+      <nav>
+        <a href="index.html#scheduling">Scheduling Algorithm</a>
+        <a href="learn.html">Learn</a>
+        <a href="login.html" id="nav-login">Login</a>
+        <a href="register.html" id="nav-register">Register</a>
+        <button id="nav-logout" class="btn btn-outline small" style="display:none;">Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="scheduling" class="card">
+      <h2>Scheduling Algorithm</h2>
+      <p><strong>SJF</strong> selects the arrived process with the smallest CPU burst and runs it to completion (non-preemptive). <strong>SRTN</strong> is the preemptive variant: at each time unit, it runs the process with the smallest remaining time, possibly preempting the current one. Use the simulator below to visualize both.</p>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Algorithm</th>
+              <th>Preemption</th>
+              <th>Selection Criteria</th>
+              <th>Pros</th>
+              <th>Cons</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>SJF</td>
+              <td>No</td>
+              <td>Shortest burst among arrived</td>
+              <td>Minimizes average waiting time (theoretically)</td>
+              <td>Can starve long jobs</td>
+            </tr>
+            <tr>
+              <td>SRTN</td>
+              <td>Yes</td>
+              <td>Shortest remaining time among arrived</td>
+              <td>Responsive to short jobs arriving later</td>
+              <td>Context switch overhead, potential starvation</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="simulator card">
+      <div class="card-header">
+        <h2>Simulation</h2>
+        <div class="algo-switch">
+          <button class="btn" id="btn-sjf">SJF (Non-preemptive)</button>
+          <button class="btn btn-secondary" id="btn-srtn">SRTN (Preemptive)</button>
+        </div>
+      </div>
+
+      <div class="grid two">
+        <div>
+          <h3>Add Process</h3>
+          <form id="process-form" class="form-grid">
+            <label>
+              <span>Process ID</span>
+              <input type="text" id="pid" placeholder="P1" required>
+            </label>
+            <label>
+              <span>Burst Time</span>
+              <input type="number" id="burst" min="1" placeholder="5" required>
+            </label>
+            <label>
+              <span>Arrival Time</span>
+              <input type="number" id="arrival" min="0" placeholder="0" required>
+            </label>
+            <div class="form-actions">
+              <button type="submit" class="btn">Add Process</button>
+              <button type="button" id="clear-processes" class="btn btn-outline">Clear</button>
+            </div>
+          </form>
+
+          <h3>Processes</h3>
+          <div class="table-responsive">
+            <table id="process-table">
+              <thead>
+                <tr>
+                  <th>PID</th>
+                  <th>Burst</th>
+                  <th>Arrival</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <h3>Gantt Chart</h3>
+          <div id="gantt" class="gantt"></div>
+
+          <div class="metrics">
+            <div class="table-responsive">
+              <table id="metrics-table">
+                <thead>
+                  <tr>
+                    <th>PID</th>
+                    <th>Waiting Time</th>
+                    <th>Turnaround Time</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+                <tfoot>
+                  <tr>
+                    <th>Average</th>
+                    <th id="avg-wt">-</th>
+                    <th id="avg-tt">-</th>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+            <div class="run-actions">
+              <button id="run-sim" class="btn accent">Run Simulation</button>
+              <small id="current-algo-label">Algorithm: SJF</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+  </main>
+
+  <footer class="container footer">
+    <span>© <span id="year"></span> CPU Scheduling Visualizer</span>
+  </footer>
+
+<script src="script.js"></script>
+</body>
+</html>

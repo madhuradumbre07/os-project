@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learn — OS Structures</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="learn">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">OPERATING SYSTEM</a>
+      <nav>
+        <a href="index.html#scheduling">Scheduling Algorithm</a>
+        <a href="learn.html" class="active">Learn</a>
+        <a href="login.html" id="nav-login">Login</a>
+        <a href="register.html" id="nav-register">Register</a>
+        <button id="nav-logout" class="btn btn-outline small" style="display:none;">Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h1>Operating System Structures</h1>
+      <p>This page summarizes four common OS structures — Simple, Layered, Microkernel, and Monolithic — with quick diagrams, advantages, and disadvantages.</p>
+    </section>
+
+    <section id="simple" class="card">
+      <h2>Simple Structure (e.g., MS-DOS)</h2>
+      <div class="grid two">
+        <div>
+          <p>Simple OS designs have few well-defined boundaries between components. Application programs may access low-level I/O routines directly, offering speed and simplicity but little protection or modularity.</p>
+          <h3>Advantages</h3>
+          <ul>
+            <li>Small footprint and easy to implement</li>
+            <li>Low overhead and fast for simple workloads</li>
+            <li>Direct hardware access possible</li>
+          </ul>
+          <h3>Disadvantages</h3>
+          <ul>
+            <li>Poor separation of concerns; weak protection</li>
+            <li>Hard to maintain and extend</li>
+            <li>A fault in one component can crash the whole system</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Diagram</h3>
+          <div class="card" style="background:#0f1320">
+            <svg width="100%" height="220" viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg">
+              <rect x="20" y="20" width="560" height="50" rx="8" fill="#60a5fa"/>
+              <text x="300" y="50" text-anchor="middle" fill="#0b0b0b" font-weight="700">Application Programs</text>
+              <rect x="20" y="90" width="560" height="50" rx="8" fill="#34d399"/>
+              <text x="300" y="120" text-anchor="middle" fill="#0b0b0b" font-weight="700">Resident System Programs</text>
+              <rect x="20" y="160" width="560" height="40" rx="8" fill="#fbbf24"/>
+              <text x="300" y="185" text-anchor="middle" fill="#0b0b0b" font-weight="700">ROM BIOS / Device Drivers</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="layered" class="card">
+      <h2>Layered Structure</h2>
+      <div class="grid two">
+        <div>
+          <p>The OS is split into layers. Each layer provides services to the layer above and uses only lower-layer interfaces, improving modularity and easing debugging.</p>
+          <h3>Advantages</h3>
+          <ul>
+            <li>Clear modularity and abstraction</li>
+            <li>Easier testing and maintenance</li>
+            <li>Improved reliability due to isolation</li>
+          </ul>
+          <h3>Disadvantages</h3>
+          <ul>
+            <li>Potential performance overhead crossing layers</li>
+            <li>Strict layering can complicate designs needing cross-layer access</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Diagram</h3>
+          <div class="card" style="background:#0f1320">
+            <svg width="100%" height="260" viewBox="0 0 600 260" xmlns="http://www.w3.org/2000/svg">
+              <g>
+                <rect x="60" y="20" width="480" height="40" rx="8" fill="#a78bfa"/>
+                <text x="300" y="45" text-anchor="middle" fill="#0b0b0b" font-weight="700">User Interface (Layer N)</text>
+                <rect x="60" y="70" width="480" height="40" rx="8" fill="#60a5fa"/>
+                <text x="300" y="95" text-anchor="middle" fill="#0b0b0b" font-weight="700">System Services</text>
+                <rect x="60" y="120" width="480" height="40" rx="8" fill="#34d399"/>
+                <text x="300" y="145" text-anchor="middle" fill="#0b0b0b" font-weight="700">I/O and File Management</text>
+                <rect x="60" y="170" width="480" height="40" rx="8" fill="#fbbf24"/>
+                <text x="300" y="195" text-anchor="middle" fill="#0b0b0b" font-weight="700">Memory / Process Management</text>
+                <rect x="60" y="220" width="480" height="30" rx="8" fill="#22d3ee"/>
+                <text x="300" y="240" text-anchor="middle" fill="#0b0b0b" font-weight="700">Hardware (Layer 0)</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="microkernel" class="card">
+      <h2>Microkernel Structure</h2>
+      <div class="grid two">
+        <div>
+          <p>The microkernel keeps only essential mechanisms in kernel space (e.g., IPC, scheduling, basic memory management). Other services run in user space and communicate via message passing.</p>
+          <h3>Advantages</h3>
+          <ul>
+            <li>Smaller trusted computing base, better reliability</li>
+            <li>Flexibility to add/replace services</li>
+            <li>Fault isolation across services</li>
+          </ul>
+          <h3>Disadvantages</h3>
+          <ul>
+            <li>Performance overhead from IPC/context switches</li>
+            <li>Complexity in designing efficient message interfaces</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Diagram</h3>
+          <div class="card" style="background:#0f1320">
+            <svg width="100%" height="260" viewBox="0 0 600 260" xmlns="http://www.w3.org/2000/svg">
+              <rect x="220" y="190" width="160" height="40" rx="8" fill="#f87171"/>
+              <text x="300" y="215" text-anchor="middle" fill="#0b0b0b" font-weight="700">Microkernel</text>
+              <rect x="60" y="140" width="160" height="40" rx="8" fill="#60a5fa"/>
+              <text x="140" y="165" text-anchor="middle" fill="#0b0b0b" font-weight="700">File Server</text>
+              <rect x="220" y="140" width="160" height="40" rx="8" fill="#34d399"/>
+              <text x="300" y="165" text-anchor="middle" fill="#0b0b0b" font-weight="700">Memory Server</text>
+              <rect x="380" y="140" width="160" height="40" rx="8" fill="#a78bfa"/>
+              <text x="460" y="165" text-anchor="middle" fill="#0b0b0b" font-weight="700">Device Server</text>
+              <rect x="60" y="20" width="480" height="40" rx="8" fill="#22d3ee"/>
+              <text x="300" y="45" text-anchor="middle" fill="#0b0b0b" font-weight="700">User Processes</text>
+              <g stroke="#e5e7eb" stroke-width="2" fill="none">
+                <line x1="140" y1="140" x2="300" y2="190"/>
+                <line x1="300" y1="140" x2="300" y2="190"/>
+                <line x1="460" y1="140" x2="300" y2="190"/>
+                <line x1="300" y1="60" x2="300" y2="190"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="monolithic" class="card">
+      <h2>Monolithic Structure</h2>
+      <div class="grid two">
+        <div>
+          <p>The monolithic kernel places most OS services in kernel space, sharing the same address space and calling each other directly. It is efficient but less modular than microkernels.</p>
+          <h3>Advantages</h3>
+          <ul>
+            <li>High performance due to direct function calls</li>
+            <li>Less IPC overhead compared to microkernels</li>
+            <li>Mature tooling and ecosystem for many systems</li>
+          </ul>
+          <h3>Disadvantages</h3>
+          <ul>
+            <li>Large trusted computing base; bugs can affect the whole kernel</li>
+            <li>Harder to isolate and replace components</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Diagram</h3>
+          <div class="card" style="background:#0f1320">
+            <svg width="100%" height="220" viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg">
+              <rect x="60" y="20" width="480" height="40" rx="8" fill="#22d3ee"/>
+              <text x="300" y="45" text-anchor="middle" fill="#0b0b0b" font-weight="700">User Space</text>
+              <rect x="60" y="80" width="480" height="100" rx="12" fill="#fbbf24"/>
+              <text x="300" y="110" text-anchor="middle" fill="#0b0b0b" font-weight="700">Monolithic Kernel</text>
+              <text x="300" y="130" text-anchor="middle" fill="#0b0b0b">(File, Device, Memory, Scheduler, Networking, ...)</text>
+              <rect x="60" y="190" width="480" height="20" rx="6" fill="#34d399"/>
+              <text x="300" y="205" text-anchor="middle" fill="#0b0b0b" font-weight="700">Hardware</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <span>© <span id="year"></span> CPU Scheduling Visualizer</span>
+  </footer>
+
+<script src="script.js"></script>
+</body>
+</html>
