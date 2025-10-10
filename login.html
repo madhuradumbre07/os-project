@@ -1,48 +1,62 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Login — CPU Scheduling Visualizer</title>
-<link rel="stylesheet" href="style.css">
-</head>
-<body data-page="login">
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a class="brand" href="index.html">CPU Schedules</a>
-      <nav>
-        <a href="index.html#scheduling">Scheduling Algorithm</a>
-        <a href="learn.html">Learn</a>
-        <a href="login.html" class="active">Login</a>
-        <a href="register.html">Register</a>
-      </nav>
-    </div>
-  </header>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login — CPU Scheduling Visualizer</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-page="login">
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a class="brand" href="index.html">CPU Schedules</a>
+        <nav>
+          <a href="index.html#scheduling">Scheduling Algorithm</a>
+          <a href="learn.html">Learn</a>
+          <a href="login.html" class="active">Login</a>
+          <a href="register.html">Register</a>
+        </nav>
+      </div>
+    </header>
 
-  <main class="container auth">
-    <section class="card narrow">
-      <h1>Login</h1>
-      <form id="login-form" class="form-grid">
-        <label>
-          <span>Username or Email</span>
-          <input type="text" id="login-username" placeholder="you@example.com" required>
-        </label>
-        <label>
-          <span>Password</span>
-          <input type="password" id="login-password" placeholder="••••••••" required>
-        </label>
-        <div class="form-actions">
-          <button type="submit" class="btn accent">Login</button>
-          <a class="btn btn-outline" href="register.html">Register</a>
-        </div>
-      </form>
-    </section>
-  </main>
+    <main class="container auth">
+      <section class="card narrow">
+        <h1>Login</h1>
+        <form id="login-form" class="form-grid" autocomplete="off">
+          <label>
+            <span>Username or Email</span>
+            <input
+              type="text"
+              id="login-username"
+              name="username"
+              placeholder="you@example.com"
+              required
+              autocomplete="username"
+            />
+          </label>
+          <label>
+            <span>Password</span>
+            <input
+              type="password"
+              id="login-password"
+              name="current-password"
+              placeholder="••••••••"
+              required
+              autocomplete="current-password"
+            />
+          </label>
+          <div class="form-actions">
+            <button type="submit" class="btn accent">Login</button>
+            <a class="btn btn-outline" href="register.html">Register</a>
+          </div>
+        </form>
+      </section>
+    </main>
 
-  <footer class="container footer">
-    <span>© <span id="year"></span> CPU Scheduling Visualizer</span>
-  </footer>
+    <footer class="container footer">
+      <span>© <span id="year"></span> CPU Scheduling Visualizer</span>
+    </footer>
 
-<script src="script.js"></script>
-</body>
+    <script src="script.js"></script>
+  </body>
 </html>
